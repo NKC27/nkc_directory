@@ -15,15 +15,6 @@ const nextConfig: NextConfig = {
     ppr: 'incremental',
     after: true,
   },
-  appIsrStatus: true,
-  buildActivity: true,
-  buildActivityPosition: 'bottom-right',
 };
-
-/**
- * @type {import('next').NextConfig}
- */
-
-module.exports = nextConfig;
 
 export default nextConfig;

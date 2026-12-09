@@ -4,13 +4,21 @@ import { AUTHOR_BY_GITHUB_ID_QUERY } from '@/sanity/lib/queries';
 import { client } from '@/sanity/lib/client';
 import { writeClient } from '@/sanity/lib/write-client';
 
+type GitHubProfileFields = {
+  id?: string | number;
+  login?: string;
+  bio?: string | null;
+};
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [GitHub],
   callbacks: {
-    async signIn({
-      user: { name, email, image },
-      profile: { id, login, bio },
-    }) {
+    async signIn({ user, profile }) {
+      if (!profile) return false;
+
+      const { name, email, image } = user;
+      const { id, login, bio } = profile as GitHubProfileFields;
+
       const existingUser = await client
         .withConfig({ useCdn: false })
         .fetch(AUTHOR_BY_GITHUB_ID_QUERY, {
@@ -39,7 +47,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             id: profile?.id,
           });
 
-        token.id = user?._id;
+        token.id = user?._id ?? '';
       }
 
       return token;

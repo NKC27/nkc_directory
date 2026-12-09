@@ -1,38 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NKC Directory: a startup pitch directory
 
-View the live site here: (https://nkc27.github.io/nkc_directory/). 
+A full-stack Next.js app where founders sign in with GitHub, post a pitch for their startup, and browse and search what other people have submitted. All the content is stored in Sanity, which also provides the admin studio.
 
-## Getting Started
+## Features
 
-First, run the development server:
+- **GitHub sign-in** using Auth.js (NextAuth v5). The first time someone signs in, an author profile is created for them in Sanity.
+- **Pitch a startup.** A form takes a title, description, category, image URL and a pitch written in Markdown. It's validated with Zod, then saved through a Next.js server action.
+- **Browse and search.** The home page lists every pitch and searches by title, category or author. The search query is kept in the URL.
+- **Startup pages.** Each pitch has its own page showing the rendered Markdown, the author, and an "Editor picks" list taken from a Sanity playlist.
+- **Live view counter.** It goes up by one each time a startup page is opened.
+- **Author profiles.** Each one lists everything that author has pitched.
+- **Sanity Studio** is built into the app at `/studio`, for managing startups, authors and playlists.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Tech
+
+- Next.js 15 (App Router, server actions, partial prerendering) and React 19
+- TypeScript
+- Sanity, using GROQ queries, live content and generated types
+- Auth.js (NextAuth v5) with the GitHub provider
+- Zod for form validation
+- Tailwind CSS and shadcn/ui components (Radix)
+- Markdown editing with `@uiw/react-md-editor`, rendered with `markdown-it`
+
+## Project structure
+
+```
+app/(root)/            pages: home, startup/[id], startup/create, user/[id]
+app/studio/            the built-in Sanity Studio
+app/api/auth/          Auth.js route handlers
+components/            StartupCard, StartupForm, SearchForm, View, Navbar …
+lib/actions.ts         the server action that creates a pitch
+lib/validation.ts      form validation
+sanity/schemaTypes/    startup, author and playlist schemas
+sanity/lib/            Sanity clients and GROQ queries
+auth.ts                Auth.js config and sign-in callbacks
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run it locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You'll need a Sanity project and a GitHub OAuth app. Create a `.env.local` file containing:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+NEXT_PUBLIC_SANITY_PROJECT_ID=your-project-id
+NEXT_PUBLIC_SANITY_DATASET=production
+NEXT_PUBLIC_SANITY_API_VERSION=2024-10-14
+SANITY_WRITE_TOKEN=a-sanity-token-with-write-access
 
-## Learn More
+AUTH_SECRET=run "npx auth secret" to generate one
+AUTH_GITHUB_ID=your-github-oauth-client-id
+AUTH_GITHUB_SECRET=your-github-oauth-client-secret
+```
 
-To learn more about Next.js, take a look at the following resources:
+Then run:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`npm run dev` first regenerates the Sanity types (`npm run typegen`), then starts the app at http://localhost:3000. The studio is at http://localhost:3000/studio.
 
-## Deploy on Vercel
+## Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- I built this while working through a Next.js 15 course, fixing TypeScript errors along the way.
+- It relies on canary releases of Next.js 15 and release candidates of React 19, which the course used at the time. Moving to the stable releases is the main upgrade still to do.
+- The app needs a Node server for server actions, auth and the Sanity write token. That means it can't run on GitHub Pages; a host such as Vercel is needed.

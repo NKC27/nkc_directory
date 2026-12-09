@@ -1,5 +1,7 @@
 # NKC Directory: a startup pitch directory
 
+**Live site: https://nkc-directory.vercel.app**
+
 A full-stack Next.js app where founders sign in with GitHub, post a pitch for their startup, and browse and search what other people have submitted. All the content is stored in Sanity, which also provides the admin studio.
 
 ## Features
@@ -14,7 +16,7 @@ A full-stack Next.js app where founders sign in with GitHub, post a pitch for th
 
 ## Tech
 
-- Next.js 15 (App Router, server actions, partial prerendering) and React 19
+- Next.js 15.5 (App Router, server actions, `after()`) and React 19
 - TypeScript
 - Sanity, using GROQ queries, live content and generated types
 - Auth.js (NextAuth v5) with the GitHub provider
@@ -63,5 +65,5 @@ npm run dev
 ## Notes
 
 - I built this while working through a Next.js 15 course, fixing TypeScript errors along the way.
-- It relies on canary releases of Next.js 15 and release candidates of React 19, which the course used at the time. Moving to the stable releases is the main upgrade still to do.
-- The app needs a Node server for server actions, auth and the Sanity write token. That means it can't run on GitHub Pages; a host such as Vercel is needed.
+- It started on Next.js 15 canary builds and React 19 release candidates, as the course did. It now runs on stable Next.js 15.5 and React 19.1, which include the fix for the React Server Components vulnerability CVE-2025-66478.
+- It's deployed on Vercel, because it needs a server for server actions, sign-in and the Sanity write token. GitHub Pages can't run it.

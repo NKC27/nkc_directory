@@ -4,6 +4,28 @@
 
 A full-stack Next.js app where founders sign in with GitHub, post a pitch for their startup, and browse and search what other people have submitted. All the content is stored in Sanity, which also provides the admin studio.
 
+![The directory: a grid of startup pitches, each with a category, a view count and a Details button](docs/screenshots/grid.png)
+
+The pitches on the live site are demo content I wrote to show how the directory works. They aren't real businesses.
+
+## Screenshots
+
+Each pitch has its own page, with the pitch written in Markdown.
+
+![A pitch page for a mobile cocktail bar, with headings and a bullet list rendered from Markdown](docs/screenshots/startup.png)
+
+Search matches titles, categories and authors, and the query stays in the URL so results can be shared.
+
+![Search results for "education"](docs/screenshots/search.png)
+
+Author profiles list everything that person has pitched, and on a phone the cards stack into one column.
+
+<p align="center">
+  <img src="docs/screenshots/profile.png" alt="An author profile page" width="520">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/mobile.png" alt="The directory on a phone" width="220">
+</p>
+
 ## Features
 
 - **GitHub sign-in** using Auth.js (NextAuth v5). The first time someone signs in, an author profile is created for them in Sanity.
@@ -67,3 +89,4 @@ npm run dev
 - I built this while working through a Next.js 15 course, fixing TypeScript errors along the way.
 - It started on Next.js 15 canary builds and React 19 release candidates, as the course did. It now runs on stable Next.js 15.5 and React 19.1, which include the fix for the React Server Components vulnerability CVE-2025-66478.
 - It's deployed on Vercel, because it needs a server for server actions, sign-in and the Sanity write token. GitHub Pages can't run it.
+- The card descriptions used `break-all`, which split words in the middle ("Air bnbs"). They now wrap at whole words.
